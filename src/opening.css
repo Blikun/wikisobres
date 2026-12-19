@@ -207,9 +207,9 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
 /* El color persiste tras volver a renderizar. Solo las cartas recién descubiertas
    reciben el barrido y solo las puntuaciones completas lanzan partículas. */
 .card.face:where([data-tier]):not([data-tier=normal]) {
-  border-color:var(--foilstroke);
+  --rule:var(--light);
   background:linear-gradient(140deg,var(--foilpaper),#fffefa 42% 65%,var(--foilpaper));
-  box-shadow:0 7px 17px #192c4b21,inset 0 0 0 3px rgb(var(--aura)/.43);
+  --lift:0 7px 17px #192c4b21,0 0 9px rgb(var(--aura)/.35);
 }
 .card.face[data-tier]:not([data-tier=normal]) .rarity {
   color:var(--foiltext);
@@ -222,7 +222,13 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
 }
 .card.face[data-tier=legendary],.detail[data-tier=legendary] .metric {
   background:var(--silver);
-  box-shadow:0 5px 16px #27426326,0 0 14px #bde8ff82,inset 0 0 0 2px #fff,inset 0 0 0 3px #7890ae;
+  --lift:0 5px 16px #27426326,0 0 14px #bde8ff82;
+}
+.detail[data-tier=legendary] .metric {
+  box-shadow:var(--lift),inset 0 0 0 2px #fff,inset 0 0 0 3px #7890ae;
+}
+.card.face[data-tier=legendary]::before,.detail[data-tier=legendary] .metric::before {
+  opacity:.35;
 }
 .card.face[data-tier=legendary] .art,.detail[data-tier=legendary] .art {
   box-shadow:0 0 0 1px #fff,0 0 0 2px #859cba,0 0 8px #f4ffff;
@@ -235,7 +241,8 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
   pointer-events:none;clip-path:var(--spark);background:radial-gradient(white 14%,#8ca2bd 46%,#465877 67%);
 }
 .card.face[data-tier^=provisional-] {
-  background:#fffdf7;border-style:dashed;box-shadow:0 3px 12px #192c4b1f;
+  --frame:transparent;--rule:var(--foilstroke);--lift:0 3px 12px #192c4b1f;
+  background:#fffdf7;border:2px dashed var(--foilstroke);
 }
 @media (prefers-reduced-motion:no-preference) {
   .card.face[data-tier=legendary]:is(:focus-visible,:hover) .art::after,
