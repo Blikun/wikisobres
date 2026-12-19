@@ -283,7 +283,7 @@ body.offline #empty a {display:none}
   display:block;width:min(100%,100px);height:auto;flex-shrink:0;
   color:#986411;fill:currentColor;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round;
 }
-.rating .empty {fill:none;stroke-opacity:.56}
+.rating .empty {fill:none;stroke-opacity:.7}
 .detail-rating .rating {margin:4px auto 0}
 @media (max-width:950px) {
   .rarity {flex-direction:column;align-items:flex-start;gap:4px}

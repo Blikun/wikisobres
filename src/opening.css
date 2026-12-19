@@ -12,28 +12,35 @@
   --aura:246 180 65;
   --spark:polygon(50% 0,57% 33%,81% 19%,66% 43%,100% 50%,66% 57%,81% 81%,57% 67%,50% 100%,43% 67%,19% 81%,34% 57%,0 50%,34% 43%,19% 19%,43% 33%);
 }
-:is(.wc-opening,.card.face,.detail):is([data-tier=blue],[data-tier=provisional-blue]) {
+:is(.wc-opening,.card.face,.detail,.breakdown th):is([data-tier=green],[data-tier=provisional-green]) {
+  --light:#baffd5;
+  --aura:45 207 128;
+  --foilstroke:#168250;
+  --foiltext:#105834;
+  --foilpaper:#dcf5e5;
+}
+:is(.wc-opening,.card.face,.detail,.breakdown th):is([data-tier=blue],[data-tier=provisional-blue]) {
   --light:#b7e5ff;
   --aura:47 145 255;
   --foilstroke:#1b70ce;
   --foiltext:#124a9b;
   --foilpaper:#deefff;
 }
-:is(.wc-opening,.card.face,.detail):is([data-tier=purple],[data-tier=provisional-purple]) {
+:is(.wc-opening,.card.face,.detail,.breakdown th):is([data-tier=purple],[data-tier=provisional-purple]) {
   --light:#e9caff;
   --aura:164 87 255;
   --foilstroke:#9040d9;
   --foiltext:#622198;
   --foilpaper:#f0e2ff;
 }
-:is(.wc-opening,.card.face,.detail):is([data-tier=amber],[data-tier=provisional-amber]) {
+:is(.wc-opening,.card.face,.detail,.breakdown th):is([data-tier=amber],[data-tier=provisional-amber]) {
   --light:#ffe985;
   --aura:255 153 15;
   --foilstroke:#d76a09;
   --foiltext:#873a05;
   --foilpaper:#ffedc7;
 }
-:is(.wc-opening,.card.face,.detail):is([data-tier=legendary],[data-tier=provisional-legendary]) {
+:is(.wc-opening,.card.face,.detail,.breakdown th):is([data-tier=legendary],[data-tier=provisional-legendary]) {
   --light:#fff;
   --aura:209 230 255;
   --foilstroke:#647794;
@@ -60,6 +67,9 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
   background:
     radial-gradient(ellipse at 50% 47%,rgb(var(--aura)/.12),transparent 58%),
     radial-gradient(ellipse at 50% 47%,#274f91 0%,#132e61 39%,#0a1c42 71%,#04112c 100%);
+}
+.wc-opening[data-tier=green] .wc-sky {
+  background:radial-gradient(ellipse at 50% 44%,#37ca87,#126947 40%,#073829 65%,#021c17);
 }
 .wc-opening[data-tier=blue] .wc-sky {
   background:radial-gradient(ellipse at 50% 44%,#369bff,#154eaa 40%,#0a285d 65%,#030f2d);
@@ -214,6 +224,7 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
 .card.face[data-tier]:not([data-tier=normal]) .rarity {
   color:var(--foiltext);
 }
+.breakdown [data-tier]:not([data-tier=normal]) .rating,
 .card.face[data-tier]:not([data-tier=normal]) .rating,
 .detail[data-tier]:not([data-tier=normal]) .rating,
 .detail[data-tier]:not([data-tier=normal]) .metric b {color:var(--foiltext)}
