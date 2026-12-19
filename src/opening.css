@@ -39,7 +39,9 @@
   --foilstroke:#647794;
   --foiltext:#233654;
   --foilpaper:#e2ebf5;
-  --silver:linear-gradient(116deg,#d4dfeb,#fff 15%,#d6e0ed 24%,#fdfefe 38%,#e7ebf3 60%,#fff 72%,#d4dfeb 84%,#f9fcff);
+  --silver:repeating-linear-gradient(123deg,#ffffff4d 0 1px,transparent 1px 4px),
+    linear-gradient(116deg,#d4dfeb,#fff 15%,#d6e0ed 24%,#fdfefe 38%,#dceff5 47%,
+      #f4edff 57%,#fff 68%,#d4dfeb 82%,#f9fcff);
 }
 
 dialog.wc-opening {
@@ -229,7 +231,10 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
 }
 .card.face[data-tier=legendary],.detail[data-tier=legendary] .metric {
   background:var(--silver);
-  box-shadow:0 5px 16px #27426326,0 0 14px #bde8ff82,inset 0 0 0 2px #fff,inset 0 0 0 3px #899cb8;
+  box-shadow:0 5px 16px #27426326,0 0 14px #bde8ff82,inset 0 0 0 2px #fff,inset 0 0 0 3px #7890ae;
+}
+.card.face[data-tier=legendary] .art,.detail[data-tier=legendary] .art {
+  box-shadow:0 0 0 1px #fff,0 0 0 2px #859cba,0 0 8px #f4ffff;
 }
 [data-tier=legendary] .rating .filled {
   fill:#e7f2ff;stroke:#354d70;stroke-width:1.5;filter:drop-shadow(0 1px 1px #627ea5);
@@ -256,6 +261,10 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
 .wc-reveal-fx {overflow:hidden;border-radius:inherit;isolation:isolate}
 .wc-sheen {
   background:linear-gradient(112deg,transparent 29%,rgb(var(--aura)/.19) 41%,#fffd 49%,rgb(var(--aura)/.5) 52%,transparent 65%);
+}
+[data-tier=legendary] .wc-sheen {
+  background:linear-gradient(112deg,transparent 25%,#acf3ff55 37%,#fffe 42%,#c2b9ff66 46%,
+    transparent 51%,#e2ffff99 56%,#fff9 57%,transparent 67%);
 }
 [data-tier^=provisional-] .wc-sheen {opacity:.33}
 .wc-reveal-fx .wc-star {width:16px}
