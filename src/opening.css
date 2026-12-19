@@ -1,0 +1,272 @@
+/* El sobre sigue cerrado mientras Wikimedia responde. La rotura empieza al guardar. */
+#home.opening .booster {animation:wc-lift 1.8s ease-in-out infinite alternate}
+#home.opening .booster::after {animation:glint 1.8s ease-in-out infinite}
+@keyframes wc-lift {
+  from {transform:rotate(-5deg)}
+  to {transform:rotate(2deg) scale(1.06);translate:0 -4px}
+}
+
+/* La escena comparte las tintas de los grabados y el dorso de las propias cartas. */
+.wc-opening,.card.face[data-tier],.detail[data-tier] {
+  --light:#f5d490;
+  --aura:246 180 65;
+  --spark:polygon(50% 0,57% 33%,81% 19%,66% 43%,100% 50%,66% 57%,81% 81%,57% 67%,50% 100%,43% 67%,19% 81%,34% 57%,0 50%,34% 43%,19% 19%,43% 33%);
+}
+:is(.wc-opening,.card.face,.detail):is([data-tier=blue],[data-tier=provisional-blue]) {
+  --light:#b7e5ff;
+  --aura:47 145 255;
+  --foilstroke:#1b70ce;
+  --foiltext:#124a9b;
+  --foilpaper:#deefff;
+}
+:is(.wc-opening,.card.face,.detail):is([data-tier=purple],[data-tier=provisional-purple]) {
+  --light:#e9caff;
+  --aura:164 87 255;
+  --foilstroke:#9040d9;
+  --foiltext:#622198;
+  --foilpaper:#f0e2ff;
+}
+:is(.wc-opening,.card.face,.detail):is([data-tier=amber],[data-tier=provisional-amber]) {
+  --light:#ffe985;
+  --aura:255 153 15;
+  --foilstroke:#d76a09;
+  --foiltext:#873a05;
+  --foilpaper:#ffedc7;
+}
+:is(.wc-opening,.card.face,.detail):is([data-tier=legendary],[data-tier=provisional-legendary]) {
+  --light:#fff;
+  --aura:209 230 255;
+  --foilstroke:#647794;
+  --foiltext:#233654;
+  --foilpaper:#e2ebf5;
+  --silver:linear-gradient(116deg,#d4dfeb,#fff 15%,#d6e0ed 24%,#fdfefe 38%,#e7ebf3 60%,#fff 72%,#d4dfeb 84%,#f9fcff);
+}
+
+dialog.wc-opening {
+  position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  border:0;border-radius:0;padding:0;margin:0;overflow:hidden;touch-action:none;
+  background:none;box-shadow:none;color:white;isolation:isolate;
+}
+.wc-opening::backdrop {background:none;backdrop-filter:none}
+body:has(.wc-opening[open]) #hand {visibility:hidden}
+.wc-stage,.wc-sky,.wc-wrap>*,.wc-front,.wc-lid,.wc-tracery,.wc-reveal-fx,.wc-sheen,.wc-seal {
+  position:absolute;inset:0;pointer-events:none;
+}
+.wc-stage {overflow:hidden;user-select:none}
+.wc-sky {
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 47%,rgb(var(--aura)/.12),transparent 58%),
+    radial-gradient(ellipse at 50% 47%,#274f91 0%,#132e61 39%,#0a1c42 71%,#04112c 100%);
+}
+.wc-opening[data-tier=blue] .wc-sky {
+  background:radial-gradient(ellipse at 50% 44%,#369bff,#154eaa 40%,#0a285d 65%,#030f2d);
+}
+.wc-opening[data-tier=purple] .wc-sky {
+  background:radial-gradient(ellipse at 50% 44%,#ab6af6,#6226a5 40%,#361d62 65%,#100c2b);
+}
+.wc-opening[data-tier=amber] .wc-sky {
+  background:radial-gradient(ellipse at 50% 44%,#ffc247,#b1480b 40%,#652710 65%,#210f1a);
+}
+.wc-opening[data-tier=legendary] .wc-sky {
+  background:radial-gradient(ellipse at 50% 44%,#eefaff,#738eac 35%,#26364e 65%,#060f20);
+}
+.wc-sky::before,.wc-sky::after {
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle,var(--light) 0 1px,transparent 1.7px) 25px 32px / 174px 253px,
+    radial-gradient(circle,#fff 0 .7px,transparent 1.2px) 51px 0 / 91px 113px,
+    radial-gradient(circle,var(--light) 0 .8px,transparent 1.5px) 0 0 / 147px 131px;
+  opacity:.64;
+}
+.wc-sky::after {transform:rotate(31deg) scale(1.3);opacity:.28}
+.wc-dial,.wc-wrap,.wc-flying,.wc-flare,.wc-burst,.wc-orbit {
+  position:absolute;top:50%;left:50%;translate:-50% -50%;
+}
+.wc-dial {
+  width:min(87vh,116vw);aspect-ratio:1;border:1px solid rgb(var(--aura)/.36);
+  border-radius:50%;outline:1px dotted rgb(var(--aura)/.46);outline-offset:12px;
+  box-shadow:inset 0 0 78px rgb(var(--aura)/.07),0 0 80px rgb(var(--aura)/.09);
+}
+.wc-dial::before,.wc-dial::after {
+  content:"";position:absolute;inset:2%;border-radius:50%;border:1px solid rgb(var(--aura)/.22);
+}
+.wc-dial::after {
+  inset:1%;border:0;
+  background:repeating-conic-gradient(var(--light) 0 .23deg,transparent .3deg 3deg);
+  mask-image:radial-gradient(closest-side,transparent 92%,#000 92.1%);opacity:.42;
+}
+.wc-beams {
+  position:absolute;inset:-28%;border-radius:50%;
+  background:
+    repeating-conic-gradient(from 6deg,rgb(var(--aura)/.67) 0 .24deg,transparent .32deg 6deg),
+    repeating-conic-gradient(from 1deg,rgb(var(--aura)/.42) 0 .09deg,transparent .18deg 2.5deg),
+    radial-gradient(circle,rgb(var(--aura)/.55),transparent 53%);
+  mask-image:radial-gradient(closest-side,transparent 10%,#000 33%,transparent 100%);
+}
+.wc-orbit {
+  border-radius:50%;border:1px solid #eefaffdc;width:min(114vh,108vw);height:min(40vh,61vw);
+  box-shadow:0 0 19px #e6ffffa3,inset 0 0 10px #a5c9f289;
+}
+.wc-orbit::after {
+  content:"";position:absolute;left:45%;top:-4px;width:9%;height:8px;
+  background:linear-gradient(90deg,transparent,var(--light),transparent);filter:blur(2px);
+}
+
+/* Las dos máscaras comparten exactamente la arista del corte. El metal queda
+   visible entre la lámina delantera, la pestaña que gira y los cuatro dorsos. */
+.wc-wrap {
+  z-index:5;pointer-events:none;
+  --cut:0 10.1%,6% 10.6%,9% 9.9%,13% 11.1%,16% 10.3%,22% 11.4%,25% 10.6%,26% 10.9%,
+        29% 10.2%,34% 10.6%,36% 10.1%,39% 11.1%,44% 10.3%,48% 11.1%,50% 10.2%,
+        52% 10.9%,58% 10%,60% 10.7%,66% 9.8%,69% 10.8%,71% 10.2%,77% 11.3%,83% 10.5%,
+        85% 11.1%,91% 10.1%,93% 10.6%,96% 9.9%,100% 10.8%;
+  --bottom:polygon(0 100%,var(--cut),100% 100%);
+  --top:polygon(0 0,var(--cut),100% 0);
+  filter:drop-shadow(0 18px 22px #0006);
+}
+.wc-front {clip-path:var(--bottom)}
+.wc-lid {clip-path:var(--top)}
+/* El brillo del envoltorio es independiente del color de rareza de cada carta. */
+.wc-opening.special-pack .wc-wrap {
+  filter:drop-shadow(0 0 12px #ffcf6070) drop-shadow(0 18px 22px #0006);
+}
+.wc-opening.special-pack .wc-beams::before {
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:repeating-conic-gradient(from 2deg,transparent,rgb(var(--aura)/.38) 5deg,transparent 5.2deg 15deg);
+}
+.wc-sleeve::before,.wc-tab::before {
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(105deg,#7f8eab 3%,#fff5cd 11%,white 17%,#74819e 26%,#fff7dd 34%,
+    #889aca 59%,#dae5ff 75%,#fff1c8 82%,#8192ba 94%,white);
+  mask-image:linear-gradient(90deg,transparent 5%,black 6% 94%,transparent 95%);
+}
+.wc-opening.special-pack .wc-sleeve::before,.wc-opening.special-pack .wc-tab::before {
+  background:linear-gradient(105deg,#ac6118,#fff9ca 12%,#f4af1d 24%,white 35%,#d88919 56%,#ffe481 76%,#fffbe6 87%,#d98928);
+}
+.wc-sleeve::before {clip-path:polygon(0 13%,var(--cut),100% 13%)}
+.wc-tab::before {clip-path:polygon(0 7%,var(--cut),100% 7%);translate:0 .7%}
+.wc-cut,.wc-glint {z-index:2;filter:drop-shadow(0 0 8px var(--light))}
+.wc-cut::before,.wc-cut::after,.wc-glint::before {
+  content:"";position:absolute;top:10.45%;left:0;translate:-50% -50%;
+}
+.wc-cut::before {
+  width:47%;height:2.5%;background:radial-gradient(ellipse,#fff,var(--light) 10%,transparent 70%);
+}
+.wc-cut::after,.wc-glint::before {width:23%;aspect-ratio:1;background:#fff;clip-path:var(--spark)}
+.wc-glint::before {left:4%;width:13%}
+.wc-flare {
+  z-index:6;width:min(104vw,112vh);aspect-ratio:1;
+  background:
+    radial-gradient(ellipse 42% 2%,white,var(--light) 29%,transparent 99%),
+    radial-gradient(ellipse 46% 29%,#fffce7 0%,rgb(var(--aura)/.52) 29%,transparent 99%);
+  mix-blend-mode:screen;
+}
+.wc-burst {width:0;height:0;z-index:7;color:var(--light)}
+.wc-star,.wc-foil-chip {
+  position:absolute;width:clamp(8px,1.3vw,20px);aspect-ratio:1;
+  background:currentColor;clip-path:var(--spark);
+}
+.wc-foil-chip {
+  width:clamp(3px,.41vw,7px);aspect-ratio:.45;
+  clip-path:polygon(10% 12%,91% 0,100% 77%,0 100%);
+  background:linear-gradient(143deg,currentColor 0 42%,white 50%,currentColor 63%);
+}
+.wc-burst>:nth-child(4n+2) {color:white}
+.wc-burst>:nth-child(5n+1) {color:rgb(var(--aura))}
+.wc-burst>:nth-child(2n+1) {scale:.68}
+.card.back.wc-flying {
+  position:absolute;min-height:0;pointer-events:none;
+  box-shadow:0 18px 28px #06183e55,0 1px 5px #06183e8c;
+}
+.wc-opening:not([data-tier=normal]) .wc-flying {
+  box-shadow:0 18px 28px #06183e55,0 0 19px rgb(var(--aura)/.55);
+}
+.wc-tracery::before,.wc-tracery::after {
+  content:"";position:absolute;left:25%;width:50%;height:8%;
+  background:linear-gradient(90deg,rgb(var(--aura)),var(--light),rgb(var(--aura)));
+  clip-path:polygon(0 50%,31% 45%,35% 33%,39% 45%,47% 38%,50% 0,53% 38%,61% 45%,
+    65% 33%,69% 45%,100% 50%,69% 55%,65% 67%,61% 55%,53% 62%,50% 100%,
+    47% 62%,39% 55%,35% 67%,31% 55%);
+}
+.wc-tracery::before {top:11%}
+.wc-tracery::after {bottom:11%}
+.wc-legend {
+  position:absolute;z-index:4;bottom:15%;width:100%;display:flex;align-items:center;
+  justify-content:center;gap:14px;color:var(--light);text-shadow:0 2px 6px #030e26;
+  font:600 clamp(20px,4.2vw,34px)/1.1 var(--serif);letter-spacing:-.02em;
+}
+.wc-legend::before,.wc-legend::after {
+  content:"";width:.69em;aspect-ratio:1;clip-path:var(--spark);background:var(--light);
+}
+.wc-skip {
+  position:absolute;z-index:10;right:max(17px,env(safe-area-inset-right));top:max(17px,env(safe-area-inset-top));
+  display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;border:1px solid #ffffff63;
+  border-radius:28px;background:#061938;color:white;font-size:14px;font-weight:650;
+}
+.wc-skip::after {
+  content:"";width:13px;height:12px;background:currentColor;
+  clip-path:polygon(0 0,50% 50%,50% 0,100% 50%,50% 100%,50% 50%,0 100%);
+}
+.wc-skip:hover,.wc-skip:focus-visible {background:#fffaf0;color:var(--ink)}
+.wc-skip:focus-visible {outline-color:#ffe6a3}
+
+/* El color persiste tras volver a renderizar. Solo las cartas recién descubiertas
+   reciben el barrido y solo las puntuaciones completas lanzan partículas. */
+.card.face:where([data-tier]):not([data-tier=normal]) {
+  border-color:var(--foilstroke);
+  background:linear-gradient(140deg,var(--foilpaper),#fffefa 42% 65%,var(--foilpaper));
+  box-shadow:0 7px 17px #192c4b21,inset 0 0 0 3px rgb(var(--aura)/.43);
+}
+.card.face[data-tier]:not([data-tier=normal]) .rarity {
+  border-color:var(--foilstroke);color:var(--foiltext);
+}
+.card.face[data-tier]:not([data-tier=normal]) .rating,
+.detail[data-tier]:not([data-tier=normal]) .rating,
+.detail[data-tier]:not([data-tier=normal]) .metric b {color:var(--foiltext)}
+.detail:where([data-tier]):not([data-tier=normal]) .metric {
+  background:var(--foilpaper);box-shadow:inset 0 0 0 1px var(--foilstroke);
+}
+.card.face[data-tier=legendary],.detail[data-tier=legendary] .metric {
+  background:var(--silver);
+  box-shadow:0 5px 16px #27426326,0 0 14px #bde8ff82,inset 0 0 0 2px #fff,inset 0 0 0 3px #899cb8;
+}
+[data-tier=legendary] .rating .filled {
+  fill:#e7f2ff;stroke:#354d70;stroke-width:1.5;filter:drop-shadow(0 1px 1px #627ea5);
+}
+.card.face[data-tier=legendary]::after {
+  content:"";position:absolute;top:-11px;right:10%;width:24px;aspect-ratio:1;
+  pointer-events:none;clip-path:var(--spark);background:radial-gradient(white 14%,#8ca2bd 46%,#465877 67%);
+}
+.card.face[data-tier^=provisional-] {
+  background:#fffdf7;border-style:dashed;box-shadow:0 3px 12px #192c4b1f;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .card.face[data-tier=legendary]:is(:focus-visible,:hover) .art::after,
+  .detail[data-tier=legendary] .art::after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(118deg,transparent 31%,#f4fcff4f 42%,#fff9 44%,#d5eaff33 47%,transparent 55%);
+    animation:wc-silver 1s ease-out both;
+  }
+}
+@keyframes wc-silver {
+  from {transform:translateX(-100%)}
+  to {transform:translateX(100%)}
+}
+.wc-reveal-fx {overflow:hidden;border-radius:inherit;isolation:isolate}
+.wc-sheen {
+  background:linear-gradient(112deg,transparent 29%,rgb(var(--aura)/.19) 41%,#fffd 49%,rgb(var(--aura)/.5) 52%,transparent 65%);
+}
+[data-tier^=provisional-] .wc-sheen {opacity:.33}
+.wc-reveal-fx .wc-star {width:16px}
+.wc-reveal-fx .wc-foil-chip {width:5px;color:var(--foilstroke)}
+.wc-seal {
+  border:2px solid #fcffff;border-radius:inherit;box-shadow:inset 0 0 22px #abd9ff;
+}
+@media (prefers-reduced-motion:reduce) {
+  .wc-reveal-fx {display:none}
+}
+@media (max-height:460px) {
+  .wc-skip {top:9px;right:9px;padding:6px 12px}
+  .wc-legend {bottom:6%;font-size:18px}
+}
