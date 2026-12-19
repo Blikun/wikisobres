@@ -51,7 +51,7 @@ dialog.wc-opening {
 }
 .wc-opening::backdrop {background:none;backdrop-filter:none}
 body:has(.wc-opening[open]) #hand {visibility:hidden}
-.wc-stage,.wc-sky,.wc-wrap>*,.wc-front,.wc-lid,.wc-tracery,.wc-reveal-fx,.wc-sheen,.wc-seal {
+.wc-stage,.wc-sky,.wc-wrap>*,.wc-front,.wc-lid,.wc-reveal-fx,.wc-sheen,.wc-seal {
   position:absolute;inset:0;pointer-events:none;
 }
 .wc-stage {overflow:hidden;user-select:none}
@@ -184,15 +184,6 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
 .wc-opening:not([data-tier=normal]) .wc-flying {
   box-shadow:0 18px 28px #06183e55,0 0 19px rgb(var(--aura)/.55);
 }
-.wc-tracery::before,.wc-tracery::after {
-  content:"";position:absolute;left:25%;width:50%;height:8%;
-  background:linear-gradient(90deg,rgb(var(--aura)),var(--light),rgb(var(--aura)));
-  clip-path:polygon(0 50%,31% 45%,35% 33%,39% 45%,47% 38%,50% 0,53% 38%,61% 45%,
-    65% 33%,69% 45%,100% 50%,69% 55%,65% 67%,61% 55%,53% 62%,50% 100%,
-    47% 62%,39% 55%,35% 67%,31% 55%);
-}
-.wc-tracery::before {top:11%}
-.wc-tracery::after {bottom:11%}
 .wc-legend {
   position:absolute;z-index:4;bottom:15%;width:100%;display:flex;align-items:center;
   justify-content:center;gap:14px;color:var(--light);text-shadow:0 2px 6px #030e26;
@@ -221,7 +212,7 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
   box-shadow:0 7px 17px #192c4b21,inset 0 0 0 3px rgb(var(--aura)/.43);
 }
 .card.face[data-tier]:not([data-tier=normal]) .rarity {
-  border-color:var(--foilstroke);color:var(--foiltext);
+  color:var(--foiltext);
 }
 .card.face[data-tier]:not([data-tier=normal]) .rating,
 .detail[data-tier]:not([data-tier=normal]) .rating,

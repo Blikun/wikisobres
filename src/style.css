@@ -176,7 +176,8 @@ main>section {min-width:0}
   background-image:linear-gradient(115deg,transparent 41%,#ffe4a74d 46%,#fffff8df 49%,transparent 50%,#fff8ce99 52%,transparent 57%);
   animation-duration:4.6s;animation-delay:-2.7s;
 }
-#home.special-pack #open:enabled {
+/* El sello sigue dorado durante «Un instante…», con el botón desactivado. */
+body:not(.offline) #home.special-pack #open {
   color:#302211;background:linear-gradient(110deg,#edb647,#fff1a7 44%,#ffd465 70%,#efb341);
   box-shadow:inset 0 0 0 1px #ae6a14,inset 0 0 0 3px #fff6ca80,0 3px #915310,0 8px 20px #98500f33;
 }
@@ -217,35 +218,39 @@ body.offline .booster:hover .wrapper {transform:none}
 body.offline #empty a {display:none}
 
 /* Revelado y colección */
-/* Cada familia comparte un grabado entre el marco del dorso, el separador
-   de la carta y la ficha. Las tramas solo se imprimen sobre el fondo azul. */
-:is(.card,.detail).animales {
+/* Marco y fondo de cada dorso. */
+.back.animales {
   --back-ink:#195a68;
   --engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 8q18 0 34 6Q52 8 70 8M36 14Q30 8 36 1q6 7 0 13ZM29 12Q18 12 15 3q10 0 14 9ZM43 12Q54 12 57 3q-10 0-14 9Z'/%3E%3Cpath fill='black' d='M18 10Q11 15 7 11q6-3 11-1ZM54 10q7 5 11 1-6-3-11-1Z'/%3E%3C/svg%3E");
-}
-.back.animales {
   --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23e3f6e5' stroke-opacity='.14'%3E%3Cpath d='M0 48Q24 38 24 24T48 0M24 24Q7 24 9 10Q23 10 24 24ZM25 38Q27 25 41 25Q40 39 25 38ZM11 12L24 24M25 38L39 27'/%3E%3C/svg%3E");
 }
-:is(.card,.detail).personas {
+.back.personas {
   --back-ink:#514486;
   --engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cellipse cx='36' cy='8' rx='6.6' ry='7'/%3E%3Cpath d='M2 8h7l4-3 4 3-4 3-4-3M17 8h9m-6-5q5 0 7 2m-7 8q5 0 7-2M70 8h-7l-4-3-4 3 4 3 4-3M55 8h-9m6-5q-5 0-7 2m7 8q-5 0-7-2'/%3E%3Cpath fill='black' stroke='none' d='M32 11q4-1 2-4c-2-5 5-6 5-2l1 2h-1v2h-2q0 1 2 3h-6Z'/%3E%3C/svg%3E");
-}
-.back.personas {
   --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23f8ecff' stroke-opacity='.13'%3E%3Cpath d='M0 22Q0 6 22 0Q44 6 44 22Q22 28 22 44Q22 28 0 22ZM7 20Q9 11 22 7Q35 11 37 20Q28 23 22 31Q16 23 7 20ZM22 12l4 6-4 6-4-6Z'/%3E%3C/svg%3E");
 }
-:is(.card,.detail).lugares {
+.back.lugares {
   --back-ink:#295692;
   --engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M2 9h12l6-5 5 4M19 11 32 1l11 10M27 5l4 2 3-2 4 2M38 6l5-3 12 8M52 8l4-3 5 4h9M11 11h49M27 14h18'/%3E%3Ccircle cx='49.5' cy='3' r='1.6' fill='black'/%3E%3C/svg%3E");
-}
-.back.lugares {
   --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 48' fill='none' stroke='%23d2ecff' stroke-opacity='.14'%3E%3Cpath d='M0 8C16 8 18 27 35 15S48 8 64 8M0 14C16 14 18 34 35 21S48 14 64 14M0 20C16 20 18 40 35 27S48 20 64 20M0 32C22 32 28 54 46 36Q52 30 64 32M0 39Q8 38 16 48M48 48Q51 38 64 39M16 0q16 12 32 0'/%3E%3C/svg%3E");
 }
-:is(.card,.detail).inventos {
+.back.inventos {
   --back-ink:#354d76;
   --engraving:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M34 1h4v2l2 1 2-1 2 3-2 1v2l2 1-2 3-2-1-2 1v2h-4v-2l-2-1-2 1-2-3 2-1V7l-2-1 2-3 2 1 2-1ZM2 8h23M10 8l5-5h7M14 8l5 5h4M70 8H47M62 8l-5-5h-7M58 8l-5 5h-4'/%3E%3Ccircle cx='36' cy='8' r='2.6'/%3E%3Ccircle cx='23' cy='3' r='1.4'/%3E%3Ccircle cx='49' cy='3' r='1.4'/%3E%3C/svg%3E");
-}
-.back.inventos {
   --weave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fef2c3' stroke-opacity='.14'%3E%3Cpath d='M0 8h12l9 9v9l8 8h19M0 34h8l6 6v8M14 0v3l12 12v8l5 5h7M48 8H37l-4 4v5M6 17h4l5 5v8'/%3E%3Ccircle cx='33' cy='19' r='2'/%3E%3Ccircle cx='40' cy='28' r='2'/%3E%3Ccircle cx='15' cy='32' r='2'/%3E%3C/svg%3E");
+}
+/* Una franja continua sobre las estrellas y junto al título de la ficha. */
+:is(.card.face,.detail).animales {
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M-8 2q8 11 16 0q8 11 16 0q8 11 16 0M-16 8q8 11 16 0q8 11 16 0q8 11 16 0q8 11 16 0'/%3E%3C/svg%3E");
+}
+:is(.card.face,.detail).personas {
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M-4 8 6 2l10 6-10 6ZM12 8l10-6 10 6-10 6ZM28 8l10-6 10 6-10 6Z'/%3E%3C/svg%3E");
+}
+:is(.card.face,.detail).lugares {
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M0 4c6 0 9-5 16-2s10 2 16 2M0 9c6 0 9-5 16-2s10 2 16 2M0 14c6 0 9-5 16-2s10 2 16 2'/%3E%3C/svg%3E");
+}
+:is(.card.face,.detail).inventos {
+  --pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' fill='none' stroke='black' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M0 4h7l8 8h4M32 12h-2l-8-8h-4M0 12h4M32 4h-1'/%3E%3Ccircle cx='21' cy='12' r='2'/%3E%3Ccircle cx='16' cy='4' r='2'/%3E%3C/svg%3E");
 }
 .page {padding:clamp(36px,6vh,80px) 0;width:min(92%,1320px);margin:0 auto}
 #reveal {align-self:center;text-align:center}
@@ -262,22 +267,17 @@ body.offline #empty a {display:none}
 .card-top {flex-wrap:wrap}
 .card-top span {margin-left:auto;font-size:12px;background:var(--pale);border-radius:6px;padding:3px 7px}
 .card-top span:empty {display:none}
-.rarity {position:relative;padding-top:11px;margin-top:auto;color:var(--muted);font-weight:600}
-.rarity::before,.card.back::before {
-  --rule:var(--line);
-  content:"";position:absolute;pointer-events:none;
-  background:linear-gradient(to right,var(--rule) calc(50% - 35px),transparent 0 calc(50% + 35px),var(--rule) 0)
-    center bottom / 100% 1px no-repeat;
+.rarity {
+  position:relative;padding-top:11px;margin-top:auto;color:var(--muted);font-weight:600;
+  justify-content:space-between;flex-wrap:wrap;
 }
-.rarity::before {inset:0 0 auto;height:1px;--rule:var(--foilstroke,var(--line))}
-.rarity::after,.card.back::after,.detail .eyebrow::after {
-  content:"";height:14px;pointer-events:none;background:var(--hue);
-  -webkit-mask:var(--engraving) center / auto 100% no-repeat;
-  mask:var(--engraving) center / auto 100% no-repeat;
+.card.face .rarity::before,.detail .eyebrow::after {
+  content:"";height:12px;pointer-events:none;background:var(--hue);opacity:.5;
+  -webkit-mask:var(--pattern) center / 24px 12px repeat-x;
+  mask:var(--pattern) center / 24px 12px repeat-x;
 }
-.rarity::after {position:absolute;inset:-6.5px 0 auto;opacity:.8}
-.detail .eyebrow::after {width:63px;margin-left:4px;opacity:.75}
-.rarity {justify-content:space-between;flex-wrap:wrap}
+.card.face .rarity::before {position:absolute;inset:-6px 0 auto}
+.detail .eyebrow::after {flex:1;min-width:0;margin-left:4px}
 .rating {
   display:block;width:min(100%,100px);height:auto;flex-shrink:0;
   color:#986411;fill:currentColor;stroke:currentColor;stroke-width:1.35;stroke-linejoin:round;
@@ -302,13 +302,25 @@ body.offline #empty a {display:none}
   color:#fff6de;align-items:center;justify-content:center;min-height:clamp(280px,25vw,370px);
   padding:24px 12px;text-align:center;border:4px solid #fffcf0;gap:16px;
 }
+.card.back::before,.card.back::after {content:"";position:absolute;pointer-events:none}
 .card.back::before {
   --rule:#e8c174;inset:7px;border:1px solid var(--rule);border-bottom:0;border-radius:9px;
+  background:linear-gradient(to right,var(--rule) calc(50% - 35px),transparent 0 calc(50% + 35px),var(--rule) 0)
+    center bottom / 100% 1px no-repeat;
 }
-.card.back::after {position:absolute;inset:auto 0 1px;background:#ffe0a2}
-.back .ornament {width:64%;aspect-ratio:1;display:grid;place-items:center;border:1px dashed #f3cb85;border-radius:50%;outline:1px solid #dbb965;outline-offset:4px;margin-bottom:6%}
+.card.back::after {
+  inset:auto 0 1px;height:14px;background:#ffe0a2;
+  -webkit-mask:var(--engraving) center / auto 100% no-repeat;
+  mask:var(--engraving) center / auto 100% no-repeat;
+}
+.back .ornament {
+  position:relative;flex:none;width:64%;aspect-ratio:1;margin:0 auto 6%;
+  border:1px dashed #f3cb85;border-radius:50%;outline:1px solid #dbb965;outline-offset:4px;
+}
+/* El aro y el icono comparten centro en la mesa y en la copia que sale del sobre. */
+.ornament span,.ornament svg {position:absolute;inset:0;margin:auto;display:block}
 .ornament span {
-  width:83%;aspect-ratio:1;display:grid;place-items:center;border:1px solid #eac57b;border-radius:50%;
+  width:83%;height:83%;border:1px solid #eac57b;border-radius:50%;
   background:radial-gradient(circle at 50% 25%,var(--back-ink),#0b214c);
   box-shadow:inset 0 0 0 3px #102653,inset 0 0 0 4px #ffe0a259,0 3px 9px #07183866;
 }
