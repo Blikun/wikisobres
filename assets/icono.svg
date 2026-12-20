@@ -1,9 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-<rect x="4" y="9" width="26" height="34" rx="4" fill="#2044bd" transform="rotate(-16 17 26)"/>
-<rect x="13" y="5" width="29" height="37" rx="5" transform="rotate(10 27.5 23.5)" fill="#244bbc" stroke="#fcf9f2" stroke-width="2.6"/>
-<path fill="#fffdf5" transform="rotate(10 27.5 23.5) translate(4 5.4) scale(.82)" d="
-  M18 16h4.8c.8 0 1-.7.6-1.5a3.3 3.3 0 1 1 5.2 0c-.4.8-.2 1.5.6 1.5H33
-  q2 0 2 2v4.3c0 .8.7 1 1.5.6a3.3 3.3 0 1 1 0 5.2c-.8-.4-1.5-.2-1.5.6V33
-  q0 2-2 2h-4.3c-.8 0-1-.7-.6-1.5a3.3 3.3 0 1 0-5.2 0c.4.8.2 1.5-.6 1.5H18
-  q-2 0-2-2v-4.3c0-.8.7-1 1.5-.6a3.3 3.3 0 1 0 0-5.2c-.8.4-1.5.2-1.5-.6V18q0-2 2-2Z"/>
+  <defs>
+    <linearGradient id="foil" x2=".8" y2="1">
+      <stop stop-color="#fff5a8"/><stop offset=".23" stop-color="#f8ae32"/><stop offset=".48" stop-color="#fff6bb"/>
+      <stop offset=".74" stop-color="#d8871b"/><stop offset="1" stop-color="#ffdc6b"/>
+    </linearGradient>
+    <linearGradient id="azure" x1=".1" x2=".7" y2="1">
+      <stop stop-color="#388fff"/><stop offset=".42" stop-color="#174de2"/><stop offset="1" stop-color="#121969"/>
+    </linearGradient>
+    <path id="piece" d="M18 16h4.8c.8 0 1-.7.6-1.5a3.3 3.3 0 1 1 5.2 0c-.4.8-.2 1.5.6 1.5H33
+      q2 0 2 2v4.3c0 .8.7 1 1.5.6a3.3 3.3 0 1 1 0 5.2c-.8-.4-1.5-.2-1.5.6V33
+      q0 2-2 2h-4.3c-.8 0-1-.7-.6-1.5a3.3 3.3 0 1 0-5.2 0c.4.8.2 1.5-.6 1.5H18
+      q-2 0-2-2v-4.3c0-.8.7-1 1.5-.6a3.3 3.3 0 1 0 0-5.2c-.8.4-1.5.2-1.5-.6V18q0-2 2-2Z"/>
+  </defs>
+  <g transform="rotate(-17 18 26)">
+    <rect x="5" y="9" width="27" height="34" rx="4" fill="url(#foil)" stroke="#142454" stroke-width="2"/>
+    <rect x="7" y="11" width="23" height="30" rx="3" fill="url(#azure)"/>
+    <path d="M7 25 21 15v6L7 31Z" fill="#6fbfff" opacity=".55"/>
+  </g>
+  <g transform="rotate(10 27.5 24)">
+    <rect x="12" y="4" width="31" height="40" rx="5" fill="#0b1c58" stroke="#0b1c58" stroke-width="2"/>
+    <rect x="12" y="4" width="31" height="38.5" rx="5" fill="url(#foil)"/>
+    <rect x="14" y="6" width="27" height="34.5" rx="3.5" fill="url(#azure)"/>
+    <path d="m14 21 20-15h-9L14 14zm0 2 23-17h1.5L14 24.5zm27 3-19 14.5h8L41 32Z" fill="#80ccff" opacity=".26"/>
+    <path d="M16.5 13V9h4m14 29h4v-4" fill="none" stroke="#ffe699" stroke-linecap="round"/>
+    <g transform="translate(2.2 3.4) scale(.91)">
+      <use href="#piece" y="1.8" fill="#0b1c58" stroke="#0b1c58"/>
+      <use href="#piece" y=".85" fill="url(#foil)" stroke="url(#foil)"/>
+      <use href="#piece" fill="#fffef5"/>
+    </g>
+  </g>
 </svg>
