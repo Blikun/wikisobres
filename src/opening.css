@@ -187,6 +187,22 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
 .wc-burst>:nth-child(4n+2) {color:white}
 .wc-burst>:nth-child(5n+1) {color:rgb(var(--aura))}
 .wc-burst>:nth-child(2n+1) {scale:.68}
+.wc-deluxe-trail {
+  position:absolute;left:50%;z-index:8;pointer-events:none;
+}
+.wc-gold {
+  position:absolute;width:clamp(16px,2.7vmin,26px);aspect-ratio:1;translate:-50% -50%;
+  background:radial-gradient(circle,#fff6a6 0 7%,#ffb116a6 19%,transparent 69%);
+}
+.wc-gold::after {
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle,#fff 8%,#fff5b0 25%,#ffd048 48%,#ff9810 72%);
+  clip-path:polygon(50% 0,60% 39%,95% 50%,60% 61%,50% 100%,40% 61%,5% 50%,40% 39%);
+}
+.wc-gold:nth-child(3n)::after {
+  inset:16% 34%;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  background:linear-gradient(115deg,#fffed4 50%,#ffbd26 50%);
+}
 .card.back.wc-flying {
   position:absolute;min-height:0;pointer-events:none;
   box-shadow:0 18px 28px #06183e55,0 1px 5px #06183e8c;
@@ -285,6 +301,6 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
   .wc-reveal-fx {display:none}
 }
 @media (max-height:460px) {
-  .wc-skip {top:9px;right:9px;padding:6px 12px}
+  .wc-skip {top:max(9px,env(safe-area-inset-top));right:max(9px,env(safe-area-inset-right));padding:6px 12px}
   .wc-legend {bottom:6%;font-size:18px}
 }
