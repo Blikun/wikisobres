@@ -37,7 +37,7 @@ h2 {font-size:1.9rem}
   display:flex;align-items:center;justify-content:center;
 }
 .brand {justify-self:start;gap:9px;font:650 30px/1 var(--serif);letter-spacing:-.05em;white-space:nowrap}
-.brand img {filter:drop-shadow(0 2px 1px #112c5c24);transition:transform .24s}
+.brand img {transition:transform .24s}
 @media (hover:hover) {.brand:hover img {transform:translateY(-2px) rotate(-8deg)}}
 nav {height:100%;gap:clamp(18px,2.5vw,36px)}
 nav a {gap:9px;color:var(--muted);height:100%;position:relative;font-size:16px;font-weight:650}
@@ -891,12 +891,13 @@ body:not(.offline) #home.deluxe-pack #open {
   background:radial-gradient(ellipse at 50% 5%,#2b426d,#101e3e 72%,#0b152d);
   color:#fff6da;text-align:center;isolation:isolate;position:relative;
 }
-#showcase::before {
+#showcase::before,.exhibition::before {
   content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
   background:radial-gradient(1.3px 1.3px at 26px 52px,#ffe0a6ad 55%,transparent) 0 0/157px 143px,
     radial-gradient(1px 1px at 8px 9px,#c3d6fdad 50%,transparent) 0 0/73px 87px,
     radial-gradient(1.6px 1.6px at 36px 29px,#fff5caba 48%,transparent) 0 0/193px 137px;
 }
+.exhibition::before {display:none;border-radius:inherit}
 .exhibition {
   width:100%;max-width:1240px;min-width:0;position:relative;border:1px solid #e6c68278;
   outline:1px solid #e6c6824a;outline-offset:-6px;border-radius:26px;
@@ -1112,6 +1113,20 @@ dialog:has(.zoom-card) .eyebrow {padding-right:40px}
 :where(body:not(.visiting)) #showcase-instruction {
   line-height:1.25;text-wrap:balance;font-variant-numeric:tabular-nums;
 }
+/* En escritorio, la iluminación y el cielo quedan dentro de la vitrina. */
+@media (min-width:801px) and (min-height:501px), (min-width:1000px) {
+  #showcase {background:var(--bg)}
+  #showcase::before {display:none}
+  .exhibition {
+    --light:#ffe9ad16;isolation:isolate;
+    background:radial-gradient(ellipse at 50% 0%,var(--light),transparent 46%),
+      linear-gradient(110deg,var(--light),transparent 24%),
+      linear-gradient(250deg,var(--light),transparent 24%),
+      radial-gradient(ellipse at 50% 0%,#233f68,#102342 58%,#080f28);
+    box-shadow:inset 0 1px 0 #fff0bc47,0 12px 30px #172f5829;
+  }
+  .exhibition::before {display:block}
+}
 .display-progress {display:flex;justify-content:center;gap:6px;margin-top:8px}
 .display-progress i {
   height:5px;width:clamp(22px,7vw,34px);border-radius:8px;
@@ -1241,14 +1256,14 @@ nav a {white-space:nowrap;min-width:44px}
   border:1px solid #c8cbd0;background:#fffdf7;border-radius:12px;color:var(--ink);height:44px;
 }
 .album-search {display:flex;align-items:center;flex:1;gap:8px;color:var(--muted);padding:0 12px}
-#album-search {
+#album-search,#goal-search {
   min-width:0;width:100%;height:100%;appearance:none;border:0;padding:0;
   background:none;color:var(--ink);font-size:16px;outline:none;
 }
-#album-search::placeholder {color:#63718a}
+#album-search::placeholder,#goal-search::placeholder {color:#63718a}
 .album-search:focus-within {box-shadow:0 0 0 2px var(--blue);border-color:#fff}
-.filters select {
-  appearance:none;font-size:15px;font-weight:600;min-width:0;padding:8px 27px 8px 10px;
+.filters select,.goal-tools select {
+  appearance:none;height:44px;border:1px solid #c8cbd0;border-radius:12px;font-size:15px;font-weight:600;min-width:0;padding:8px 27px 8px 10px;
   background:linear-gradient(45deg,transparent 48%,currentColor 50% 68%,transparent 70%) right 15px center / 6px 6px no-repeat,
     linear-gradient(-45deg,transparent 48%,currentColor 50% 68%,transparent 70%) right 10px center / 6px 6px no-repeat #fffdf7;
 }
@@ -1369,15 +1384,17 @@ nav a {white-space:nowrap;min-width:44px}
 .goals-summary {width:46%}
 #goals-title {font-size:clamp(38px,5.2vw,68px);color:#fff3ca}
 #medal-count {font-size:clamp(15px,1.8vw,22px);font-weight:600;margin:12px 0 8px;line-height:1.25}
-.medal-track {display:flex;gap:6px;max-width:400px}
-.medal-track i,.goal-meter {border-radius:8px;overflow:hidden}
-.medal-track i {height:7px;flex:1;background:#ffffff30}
-.medal-track i.lit {background:linear-gradient(90deg,#ebac42,#ffeba1);box-shadow:0 0 10px #ffcf5054}
+.medal-track {max-width:400px;height:7px;background:#ffffff30}
+.medal-track,.goal-meter {border-radius:8px;overflow:hidden}
+.medal-track i {
+  display:block;height:100%;border-radius:inherit;
+  background:linear-gradient(90deg,#ebac42,#ffeba1);box-shadow:0 0 10px #ffcf5054;
+}
 #medal-total {display:flex;align-items:center;gap:6px;margin-top:12px;font-size:16px;color:#ffe397}
 #medal-total svg,.prize svg {width:1.48em;height:1.48em}
-#medals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0}
+#medals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 22px}
 .medal {
-  display:flex;align-items:center;gap:18px;position:relative;
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px 18px;position:relative;
   border-radius:18px;background:linear-gradient(125deg,#fffefb,#fffdf7);
   border:1px solid #d5d9de;padding:24px 20px;box-shadow:0 3px 6px #172f5809;
 }
@@ -1407,7 +1424,7 @@ nav a {white-space:nowrap;min-width:44px}
 }
 .medal-art svg {width:50%;height:50%;filter:drop-shadow(0 1px 0 var(--shine))}
 .achieved .medal-art i {color:#713808}
-.medal-details {flex:1;min-width:0;align-self:stretch;display:flex;flex-direction:column}
+.medal-details {min-width:0;align-self:stretch;display:flex;flex-direction:column}
 .medal-details h2 {font-size:clamp(21px,1.7vw,25px);text-wrap:balance;overflow-wrap:anywhere}
 .medal-details p {margin:6px 0 15px;color:var(--muted);font-size:15px;line-height:1.35}
 .goal-status,.earned,.prize {display:flex;align-items:center;gap:6px}
@@ -1426,11 +1443,16 @@ nav a {white-space:nowrap;min-width:44px}
 .achievement-toast>svg {width:32px;height:32px;color:#ffdd8a}
 .achievement-toast small {display:block;color:#ffdc81;font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
 .achievement-toast b {display:flex;align-items:center;gap:5px;font-size:18px}
+@media (max-width:1050px) and (min-height:501px) {
+  #toast.achievement-toast.under-wallet {
+    min-width:min(90vw,340px);min-height:68px;justify-content:space-between;
+  }
+}
 @media (max-width:1150px) {
   #medals {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:800px) {
-  #medals {gap:12px;margin:16px 0}
+  #medals {gap:12px;margin:0 0 16px}
   .medal {padding:18px 14px;gap:12px}
   .medal-details p {font-size:14px}
   .goals-summary {width:58%}
@@ -1446,8 +1468,116 @@ nav a {white-space:nowrap;min-width:44px}
 @media (max-width:420px) {
   .goals-summary {width:68%}
   .champion {right:3%;width:33%}
-  .medal-track {width:88%;gap:4px}
+  .medal-track {width:88%}
   #medal-total {font-size:13px;gap:4px}
   .medal {gap:10px}
   .goal-status {gap:6px}
 }
+
+/* Logros por tema y serie */
+.goal-tools {
+  display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(208px,auto));gap:10px;
+  margin-top:clamp(16px,2.1vw,28px);
+}
+.goal-tools .album-search {min-width:0}
+.goal-tools select {color:var(--ink)}
+.goal-tools select:has(option:not(:first-child):checked) {
+  border-color:#7392cd;background-color:#edf2ff;color:#163da5;
+}
+.goal-results {display:flex;align-items:center;gap:12px;min-height:50px}
+#goal-count {font-size:14px;color:var(--muted);line-height:1.35}
+#reset-goals {
+  display:flex;gap:6px;align-items:center;flex:none;margin-left:auto;min-height:44px;
+  font-size:14px;font-weight:650;color:var(--blue);
+}
+#reset-goals:hover {text-decoration:underline}
+#more-goals {margin:0 auto 20px}
+.medal-details small,.series-panel small {
+  color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.045em;text-transform:uppercase;
+}
+.medal-details h2 {margin-top:5px}
+.medal:has(.view-levels) {padding-bottom:0}
+.medal:not(.achieved)[data-topic="Rareza"] .medal-art {
+  --edge:#79539d;--center:#bd9ad8;--rim:#ecd8fc;--band:#734695;
+}
+.medal:not(.achieved)[data-topic="Descubrimientos"] .medal-art {
+  --edge:#287268;--center:#78cdbb;--rim:#c5f6e5;--band:#1e7260;
+}
+.medal:not(.achieved)[data-topic="Categorías"] .medal-art {
+  --edge:#3b5f9a;--center:#719ce7;--rim:#bcd3ff;--band:#2859a4;
+}
+.medal:not(.achieved)[data-topic="Combinaciones"] .medal-art {
+  --edge:#9c4a4b;--center:#e89b88;--rim:#ffdabd;--band:#a14444;
+}
+.medal .goal-status {flex-wrap:wrap;row-gap:3px}
+.medal .goal-meter {min-width:30px}
+.view-levels {
+  grid-column:1/-1;align-self:end;min-height:46px;display:flex;align-items:center;
+  gap:6px;border-top:1px solid #192b491f;font-size:14px;font-weight:700;color:var(--blue);
+}
+.view-levels::after {content:"";position:absolute;inset:0;border-radius:18px}
+.view-levels:focus-visible {outline:none}
+.view-levels:focus-visible::after {outline:3px solid #ca8327;outline-offset:3px}
+.view-levels svg {width:16px;transition:transform .2s}
+@media (hover:hover) {
+  .medal:has(.view-levels:hover) {box-shadow:0 4px 12px #172f5821;border-color:#7892bc}
+  .view-levels:hover svg {transform:translateX(3px)}
+}
+.level-dots {display:flex;gap:4px;margin-right:auto}
+.level-dots i {width:clamp(7px,.65vw,9px);height:8px;border-radius:3px;background:#d9e0ed}
+.level-dots i.lit {background:linear-gradient(#ffdf87,#e9a43c);border:1px solid #b07823}
+dialog:has(.series-panel) .close {width:44px;height:44px}
+.series-panel h2 {font-size:clamp(25px,4vw,34px);margin-top:4px}
+.series-panel>p {font-weight:650;color:var(--blue);margin-top:10px}
+.series-panel ol {
+  margin:16px -5px 0;padding:5px;max-height:min(56svh,510px);position:relative;overflow:auto;
+  list-style:none;overscroll-behavior:contain;border-block:1px solid var(--line);scrollbar-width:thin;
+}
+.series-panel li {
+  display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:12px 9px;border-radius:12px;color:var(--muted);
+}
+.series-panel strong {font-size:14px;color:var(--ink)}
+.series-panel li p {font-size:15px;line-height:1.35;margin-top:3px}
+.series-panel .level-index {
+  display:grid;place-items:center;aspect-ratio:1;border-radius:50%;
+  font-size:14px;background:#e6ebf4;color:#364971;
+}
+.series-panel li.won .level-index {background:#ffe5a0;color:#754308}
+.series-panel li.next {background:#e8efff;box-shadow:inset 0 0 0 1px #7f9dda}
+.series-panel li.next .level-index {background:#1c46bf;color:#fff}
+.series-panel li.next strong {color:#143ca4}
+@media (max-width:800px) {
+  .goal-tools {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .goal-tools .album-search {grid-area:1/1/2/-1;margin:0}
+  .goal-tools select {width:100%;font-size:16px}
+  .goal-results {min-height:46px}
+  .medal-details small,.series-panel small {font-size:11px}
+}
+@media (max-width:440px) {
+  .goal-tools select {font-size:14px;letter-spacing:-.02em;padding-left:7px;padding-right:21px}
+  .series-panel li {gap:7px;padding:10px 6px;grid-template-columns:25px minmax(0,1fr) auto}
+  .series-panel li p {font-size:14px}
+  .series-panel ol {margin:12px -9px 0}
+  .series-panel .prize {font-size:14px}
+}
+@media (max-width:355px) {
+  .goal-tools {grid-template-columns:1fr}
+  .level-dots {gap:3px}
+  .goal-results {gap:6px}
+  #goal-count,#reset-goals {font-size:13px}
+}
+@media (max-height:500px) {
+  .series-panel ol {max-height:42svh}
+  .series-panel>p {margin-top:3px}
+  .series-panel h2 {font-size:23px}
+  dialog:has(.series-panel) {padding:16px}
+}
+#toast.achievement-toast.with-balance {top:calc(max(8px,env(safe-area-inset-top),var(--goal-offset,0px)) + 42px);bottom:auto}
+.goal-wallet {
+  position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:4px;padding:4px 11px 4px 6px;white-space:nowrap;
+  font-size:15px;font-weight:750;color:#67420c;background:linear-gradient(#fff9e7,#faedc8);
+  border:1px solid #dcb660;border-radius:20px;box-shadow:0 2px 6px #09173230;
+}
+.goal-wallet svg {width:24px;height:24px}
