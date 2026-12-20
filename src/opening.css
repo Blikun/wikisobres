@@ -261,7 +261,7 @@ body:has(.wc-opening[open]) #hand {visibility:hidden}
   box-shadow:0 0 0 1px #fff,0 0 0 2px #859cba,0 0 8px #f4ffff;
 }
 [data-tier=legendary] .rating .filled {
-  fill:#e7f2ff;stroke:#354d70;stroke-width:1.5;filter:drop-shadow(0 1px 1px #627ea5);
+  fill:#536f9a;stroke:#233c67;stroke-width:1.5;filter:drop-shadow(0 1px 1px #627ea5);
 }
 .card.face[data-tier=legendary]::after {
   content:"";position:absolute;top:-11px;right:10%;width:24px;aspect-ratio:1;
