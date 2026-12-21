@@ -5752,12 +5752,16 @@ $('#about').onclick = () => {
   </section>` : ''}
   ${magnetHints.available ? `<section class="activity-choice">
     <label><input id="magnet-hints" type="checkbox" aria-describedby="magnet-hints-info">
-      Proponer artículos de Imán para otros sobres</label>
-    <p id="magnet-hints-info">Al abrir Imán enviamos los códigos públicos de las cartas de 80 puntos o más.
-      Juntos pueden indicar qué temas te interesan. La favorita y tu cuenta quedan fuera.
-      El proveedor puede registrar datos de conexión.
-      Desmarca la casilla para dejar de participar.</p>
+      Ayudar a ampliar el catálogo con Imán</label>
+    <p id="magnet-hints-info">Si te sale una carta de 80 puntos o más en un sobre Imán, solo enviamos su código a nuestro servidor.
+      Lo guardamos sin asociarlo a ningún jugador.</p>
     <p id="magnet-hints-status" role="status"></p>
+    <details>
+      <summary>Privacidad de Imán</summary>
+      <p>Revisamos los artículos para dar más variedad a futuros sobres. Guardamos cada código y la fecha en que lo recibimos por primera vez.</p>
+      <p>Tu carta favorita y los datos de tu cuenta quedan fuera del envío. El proveedor puede registrar datos de conexión.</p>
+      <p>Puedes desmarcar la casilla cuando quieras. Este navegador recordará tu elección.</p>
+    </details>
   </section>` : ''}
   <div class="wallet-choices"><button type="button" class="primary" id="about-leave">Entendido</button></div>
   </div>`);
@@ -5782,13 +5786,13 @@ $('#about').onclick = () => {
     hints.checked = magnetHints.enabled;
     if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1') {
       hints.disabled = true;
-      status.textContent = 'Tu navegador ha solicitado que se desactiven las propuestas.';
+      status.textContent = 'Tu navegador ha desactivado el envío de códigos de Imán.';
     }
     hints.onchange = () => {
       const saved = magnetHints.choose(hints.checked);
       hints.checked = magnetHints.enabled;
       status.textContent = !saved ? 'No se pudo guardar la preferencia en este navegador.' :
-        hints.checked ? 'Propuestas activadas.' : 'Propuestas desactivadas en este navegador.';
+        hints.checked ? 'Envío de códigos de Imán activado.' : 'Envío de códigos de Imán desactivado en este navegador.';
     };
   }
   $('#about-leave').onclick = () => $('#dialog').close();
